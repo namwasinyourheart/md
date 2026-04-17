@@ -1,0 +1,26 @@
+services:
+  qwen3-asr:
+    image: qwenllm/qwen3-asr:latest
+    container_name: qwen3-asr
+    ports:
+      - "13083:13083"
+    volumes:
+      # - /var/run/docker.sock:/var/run/docker.sock
+      - /data/nampv1/deployment/asr/qwen3-asr:/data/shared/Qwen3-ASR
+    # shm_size: 4gb
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+            - device_ids: ["0"]
+            - capabilities: [gpu]
+    stdin_open: true
+    tty: true
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:13083/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 300s
