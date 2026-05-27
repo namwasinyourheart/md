@@ -1,0 +1,32 @@
+FROM nvidia/cuda:12.8.0-devel-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3.11 python3.11-venv python3-pip \
+        git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN ln -sf /usr/bin/python3.11 /usr/bin/python3 \
+    && ln -sf /usr/bin/python3.11 /usr/bin/python
+
+ENV HF_HUB_ENABLE_HF_TRANSFER=1
+
+RUN python3 -m pip install --no-cache-dir -U pip setuptools wheel typing_extensions
+
+# RUN python3 -m pip install --no-cache-dir -U vllm --extra-index-url https://wheels.vllm.ai/nightly
+
+RUN git clone --depth 1 https://github.com/vllm-project/vllm-omni.git /opt/vllm-omni
+
+RUN python3 -m pip install --no-cache-dir \
+        vllm==0.19.0 \
+        -e /opt/vllm-omni \
+        transformers==4.57.6 \
+        voxcpm \
+        huggingface_hub \
+        flashinfer-python \
+        hf_transfer
+
+
+    # && python3 -m pip install --no-cache-dir -e /opt/vllm-omni

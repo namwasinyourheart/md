@@ -1,7 +1,7 @@
 import json
 from typing import Any
 
-import aiohttp
+
 import modal
 
 vllm_image = (
@@ -23,34 +23,6 @@ vllm_image = (
     .env({"HF_HUB_ENABLE_HF_TRANSFER": "1"})  # faster model transfers
 )
 
-import argparse
-import sys
-
-# parser = argparse.ArgumentParser()
-# parser.add_argument(
-#     "--model-name",
-#     default="Qwen/Qwen2.5-3B-Instruct",
-#     help="HuggingFace model repo name",
-
-# )
-# parser.add_argument(
-#     "--model-revision",
-#     default="main",
-#     help="Model revision / commit hash",
-# )
-
-# Modal injects its own args; ignore unknown ones
-# args, _ = parser.parse_known_args(sys.argv[1:])
-
-# MODEL_NAME = "Qwen/Qwen3-8B-FP8"
-# MODEL_REVISION = "220b46e3b2180893580a4454f21f22d3ebb187d3"  # avoid nasty surprises when repos update!
-
-# MODEL_NAME = args.model_name #"nanonets/Nanonets-OCR-s"
-# MODEL_REVISION = args.model_revision #"main"
-
-
-# MODEL_NAME = "zai-org/GLM-OCR" #'PaddlePaddle/PaddleOCR-VL-1.5' #"nanonets/Nanonets-OCR-s"
-# MODEL_NAME = "nanonets/Nanonets-OCR-s"
 MODEL_NAME = "lightonai/LightOnOCR-2-1B"
 MODEL_REVISION = "main"
 

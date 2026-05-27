@@ -43,11 +43,17 @@ class OmniVoiceService:
         ref_text: Optional[str] = None,
         num_step: Optional[int] = 32,
         guidance_scale: Optional[float] = 2.0,
+        t_shift: Optional[float] = 0.1,
         denoise: Optional[bool] = True,
+        position_temperature: Optional[float] = 5.0,
+        class_temperature: Optional[float] = 0.0,
+        layer_penalty_factor: Optional[float] = 5.0,
         preprocess_prompt: Optional[bool] = True,
         postprocess_output: Optional[bool] = True,
         speed: Optional[float] = 1.0,
         duration: Optional[float] = None,
+        audio_chunk_duration: Optional[float] = 15.0,
+        audio_chunk_threshold: Optional[float] = 30.0,
     ) -> Annotated[Path, ContentType("audio/wav")]:
         text = self._require_text(text)
         language = self._normalize_language(language)
@@ -55,11 +61,17 @@ class OmniVoiceService:
 
         num_step = self._to_int(num_step, default=32)
         guidance_scale = self._to_float(guidance_scale, default=2.0)
+        t_shift = self._to_float(t_shift, default=0.1)
         denoise = self._to_bool(denoise, default=True)
+        position_temperature = self._to_float(position_temperature, default=5.0)
+        class_temperature = self._to_float(class_temperature, default=0.0)
+        layer_penalty_factor = self._to_float(layer_penalty_factor, default=5.0)
         preprocess_prompt = self._to_bool(preprocess_prompt, default=True)
         postprocess_output = self._to_bool(postprocess_output, default=True)
         speed = self._to_optional_float(speed)
         duration = self._to_optional_float(duration)
+        audio_chunk_duration = self._to_float(audio_chunk_duration, default=15.0)
+        audio_chunk_threshold = self._to_float(audio_chunk_threshold, default=30.0)
 
         ref_audio_tuple = self._decode_audio(ref_audio)
 
@@ -79,6 +91,13 @@ class OmniVoiceService:
             duration=duration,
         )
 
+        kwargs["t_shift"] = t_shift
+        kwargs["position_temperature"] = position_temperature
+        kwargs["class_temperature"] = class_temperature
+        kwargs["layer_penalty_factor"] = layer_penalty_factor
+        kwargs["audio_chunk_duration"] = audio_chunk_duration
+        kwargs["audio_chunk_threshold"] = audio_chunk_threshold
+
         kwargs["voice_clone_prompt"] = self.model.create_voice_clone_prompt(
             ref_audio=ref_audio_tuple,
             ref_text=ref_text,
@@ -95,11 +114,17 @@ class OmniVoiceService:
         instruct: Optional[str] = DEFAULT_DESIGN_INSTRUCT,
         num_step: Optional[int] = 32,
         guidance_scale: Optional[float] = 2.0,
+        t_shift: Optional[float] = 0.1,
         denoise: Optional[bool] = True,
+        position_temperature: Optional[float] = 5.0,
+        class_temperature: Optional[float] = 0.0,
+        layer_penalty_factor: Optional[float] = 5.0,
         preprocess_prompt: Optional[bool] = True,
         postprocess_output: Optional[bool] = True,
         speed: Optional[float] = 1.0,
         duration: Optional[float] = None,
+        audio_chunk_duration: Optional[float] = 15.0,
+        audio_chunk_threshold: Optional[float] = 30.0,
     ) -> Annotated[Path, ContentType("audio/wav")]:
         text = self._require_text(text)
         language = self._normalize_language(language)
@@ -107,11 +132,17 @@ class OmniVoiceService:
 
         num_step = self._to_int(num_step, default=32)
         guidance_scale = self._to_float(guidance_scale, default=2.0)
+        t_shift = self._to_float(t_shift, default=0.1)
         denoise = self._to_bool(denoise, default=True)
+        position_temperature = self._to_float(position_temperature, default=5.0)
+        class_temperature = self._to_float(class_temperature, default=0.0)
+        layer_penalty_factor = self._to_float(layer_penalty_factor, default=5.0)
         preprocess_prompt = self._to_bool(preprocess_prompt, default=True)
         postprocess_output = self._to_bool(postprocess_output, default=True)
         speed = self._to_optional_float(speed)
         duration = self._to_optional_float(duration)
+        audio_chunk_duration = self._to_float(audio_chunk_duration, default=15.0)
+        audio_chunk_threshold = self._to_float(audio_chunk_threshold, default=30.0)
 
         generation_config = OmniVoiceGenerationConfig(
             num_step=num_step,
@@ -128,6 +159,13 @@ class OmniVoiceService:
             speed=speed,
             duration=duration,
         )
+
+        kwargs["t_shift"] = t_shift
+        kwargs["position_temperature"] = position_temperature
+        kwargs["class_temperature"] = class_temperature
+        kwargs["layer_penalty_factor"] = layer_penalty_factor
+        kwargs["audio_chunk_duration"] = audio_chunk_duration
+        kwargs["audio_chunk_threshold"] = audio_chunk_threshold
 
         if instruct is not None:
             kwargs["instruct"] = instruct
