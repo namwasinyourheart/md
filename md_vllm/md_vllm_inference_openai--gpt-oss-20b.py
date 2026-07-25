@@ -77,6 +77,9 @@ def serve():
         "--trust-remote-code",
         # "--allowed-local-media-path"
         "--no-enable-prefix-caching",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "openai",
         "--uvicorn-log-level=info",
         # "--disable-torch-compile",
     ]

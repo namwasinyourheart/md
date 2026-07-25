@@ -40,14 +40,14 @@ BENTOML_PORT = 3000
 
 @app.function(
     image=vllm_image,
-    gpu=f"L40S:{N_GPU}",
+    gpu=f"A10G:{N_GPU}",
     scaledown_window=15 * MINUTES,
     timeout=10 * MINUTES,
     volumes={
         "/root/.cache/huggingface": hf_cache_vol,
     },
 )
-@modal.concurrent(max_inputs=32)
+@modal.concurrent(max_inputs=128)
 @modal.web_server(port=BENTOML_PORT, startup_timeout=10 * MINUTES)
 def serve():
     import subprocess
